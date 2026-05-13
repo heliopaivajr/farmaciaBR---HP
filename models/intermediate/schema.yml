@@ -1,0 +1,103 @@
+version: 2
+
+models:
+  - name: agg_farmaciasbr
+    description: "Tabela agregada contendo dados consolidados de vendas com informações das dimensões de produtos, vendedores, unidades e clientes. Esta tabela serve como base para análises de negócio e relatórios."
+
+    columns:
+      - name: id_venda
+        description: "Identificador único da venda"
+        data_type: integer
+        tests:
+          - not_null
+          - unique
+
+      - name: id_cliente
+        description: "Identificador único do cliente"
+        data_type: integer
+        tests:
+          - not_null
+
+      - name: id_vendedor
+        description: "Identificador único do vendedor responsável pela venda"
+        data_type: integer
+        tests:
+          - not_null
+
+      - name: id_unidade
+        description: "Identificador único da unidade/loja onde a venda foi realizada"
+        data_type: integer
+        tests:
+          - not_null
+
+      - name: id_produto
+        description: "Identificador único do produto vendido"
+        data_type: integer
+        tests:
+          - not_null
+
+      - name: data_venda
+        description: "Data em que a venda foi realizada"
+        data_type: date
+        tests:
+          - not_null
+
+      - name: quantidade
+        description: "Quantidade de itens vendidos na transação"
+        data_type: integer
+        tests:
+          - not_null
+
+      - name: nome_produto
+        description: "Nome do produto vendido"
+        data_type: varchar
+        tests:
+          - not_null
+
+      - name: preco_produto
+        description: "Preço unitário do produto"
+        data_type: numeric
+        tests:
+          - not_null
+
+      - name: nome_vendedor
+        description: "Nome completo do vendedor"
+        data_type: varchar
+        tests:
+          - not_null
+
+      - name: email_vendedor
+        description: "Endereço de email do vendedor"
+        data_type: varchar
+        tests:
+          - not_null
+
+      - name: cidade
+        description: "Cidade onde está localizada a unidade/loja"
+        data_type: varchar
+        tests:
+          - not_null
+
+      - name: nome_cliente
+        description: "Nome completo do cliente"
+        data_type: varchar
+        tests:
+          - not_null
+
+      - name: endereco_cliente
+        description: "Endereço completo do cliente"
+        data_type: varchar
+        tests:
+          - not_null
+
+      - name: telefone_cliente
+        description: "Número de telefone do cliente"
+        data_type: varchar
+        tests:
+          - not_null
+
+      - name: email_cliente
+        description: "Endereço de email do cliente"
+        data_type: varchar
+        tests:
+          - not_null

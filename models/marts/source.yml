@@ -1,0 +1,132 @@
+version: 2
+
+models:
+  - name: top10_clientes
+    description: "Modelo que retorna os 10 clientes com maior valor total comprado, usando a tabela agregada de vendas e dimensões."
+    columns:
+      - name: nome_cliente
+        description: "Nome do cliente"
+        tests:
+          - not_null
+
+      - name: total_comprado
+        description: "Valor total comprado pelo cliente (quantidade * preço do produto)"
+        tests:
+          - not_null
+
+      - name: cidade
+        description: "Cidade da unidade associada ao cliente"
+        tests:
+          - not_null
+
+  - name: vendas_unidades
+    description: "Modelo que agrega o total vendido por cidade para o ano de 2023."
+    columns:
+      - name: cidade
+        description: "Cidade onde as vendas foram realizadas"
+        tests:
+          - not_null
+
+      - name: Total_vendido
+        description: "Soma do valor total vendido por cidade no ano de 2023"
+        tests:
+          - not_null
+
+  - name: top15_produtos
+    description: "Ranking dos 15 produtos com maior receita total, incluindo volume vendido e número de transações."
+    columns:
+      - name: nome_produto
+        description: "Nome do produto"
+        tests:
+          - not_null
+
+      - name: quantidade_total_vendida
+        description: "Quantidade total de itens vendidos do produto"
+        tests:
+          - not_null
+
+      - name: receita_total
+        description: "Receita total gerada pelo produto (quantidade * preço)"
+        tests:
+          - not_null
+
+      - name: numero_transacoes
+        description: "Número de transações de vendas do produto"
+        tests:
+          - not_null
+
+      - name: preco_medio
+        description: "Preço médio do produto"
+        tests:
+          - not_null
+
+  - name: receita_tipo
+    description: "Análise de receita agrupada por tipo de unidade (Capital/Grande Centro, Município Médio, Município Pequeno)."
+    columns:
+      - name: tipo_unidade
+        description: "Categorização do tipo de unidade baseada no tamanho e importância da cidade"
+        tests:
+          - not_null
+
+      - name: numero_cidades
+        description: "Número de cidades distintas nesta categoria"
+        tests:
+          - not_null
+
+      - name: quantidade_total_vendida
+        description: "Quantidade total de itens vendidos neste tipo de unidade"
+        tests:
+          - not_null
+
+      - name: receita_total
+        description: "Receita total gerada neste tipo de unidade"
+        tests:
+          - not_null
+
+      - name: numero_transacoes
+        description: "Número de transações neste tipo de unidade"
+        tests:
+          - not_null
+
+      - name: ticket_medio
+        description: "Valor médio por transação neste tipo de unidade"
+        tests:
+          - not_null
+
+  - name: receita_regiao
+    description: "Análise de receita agrupada por região, baseada na primeira letra da cidade (A-F, G-M, N-Z)."
+    columns:
+      - name: regiao
+        description: "Classificação da região por intervalo alfabético da cidade"
+        tests:
+          - not_null
+
+      - name: numero_cidades
+        description: "Número de cidades distintas nesta região"
+        tests:
+          - not_null
+
+      - name: quantidade_total_vendida
+        description: "Quantidade total de itens vendidos nesta região"
+        tests:
+          - not_null
+
+      - name: receita_total
+        description: "Receita total gerada nesta região"
+        tests:
+          - not_null
+
+      - name: numero_transacoes
+        description: "Número de transações nesta região"
+        tests:
+          - not_null
+
+      - name: ticket_medio
+        description: "Valor médio por transação nesta região"
+        tests:
+          - not_null
+
+      - name: preco_medio
+        description: "Preço médio dos produtos nesta região"
+        tests:
+          - not_null

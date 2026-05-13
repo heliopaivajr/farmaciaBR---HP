@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Sistema transacional — fonte de origem dos dados"
+    
+    tables:
+      - name: clientes
+        description: "Tabela contendo informações dos clientes."
+      - name: produtos
+        description: "Tabela contendo informações dos produtos."
+      - name: unidades
+        description: "Tabela contendo informações das unidades."
+      - name: vendedores
+        description: "Tabela contendo informações dos vendedores."
+      - name: vendas
+        description: "Tabela contendo informações das vendas."
+      
